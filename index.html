@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <!-- ================================================
+       PAGE 1 — REGISTRATION
+       User enters name, email, phone
+       and selects a quiz topic
+  ================================================ -->
+  <div id="page-register" class="page">
+    <div class="card">
+
+      <!-- App Logo and Title -->
+      <div class="app-header">
+        <div class="logo-circle">Q</div>
+        <h1>QuizMaster</h1>
+        <p>Enter your details and choose a topic</p>
+      </div>
+
+      <!-- Name field -->
+      <label for="input-name">Your Name</label>
+      <input type="text" id="input-name" placeholder="e.g. Arjun Sharma">
+      <span class="err" id="err-name"></span>
+
+      <!-- Email field -->
+      <label for="input-email">Email Address</label>
+      <input type="email" id="input-email" placeholder="e.g. arjun@gmail.com">
+      <span class="err" id="err-email"></span>
+
+      <!-- Phone field -->
+      <label for="input-phone">Phone Number</label>
+      <input type="tel" id="input-phone" placeholder="e.g. 9876543210">
+      <span class="err" id="err-phone"></span>
+
+      <!-- Topic selection grid -->
+      <label>Choose a Quiz Topic</label>
+      <div class="topic-grid">
+
+        <div class="topic-card" id="topic-0" onclick="selectTopic(0)">
+          <span class="t-icon">➕</span>
+          <span class="t-name">Mathematics</span>
+          <span class="t-count">5 Questions</span>
+        </div>
+
+        <div class="topic-card" id="topic-1" onclick="selectTopic(1)">
+          <span class="t-icon">🐍</span>
+          <span class="t-name">Python</span>
+          <span class="t-count">5 Questions</span>
+        </div>
+
+        <div class="topic-card" id="topic-2" onclick="selectTopic(2)">
+          <span class="t-icon">☕</span>
+          <span class="t-name">Java</span>
+          <span class="t-count">5 Questions</span>
+        </div>
+
+        <div class="topic-card" id="topic-3" onclick="selectTopic(3)">
+          <span class="t-icon">📖</span>
+          <span class="t-name">General English</span>
+          <span class="t-count">5 Questions</span>
+        </div>
+
+        <!-- This card stretches across both columns -->
+        <div class="topic-card span-full" id="topic-4" onclick="selectTopic(4)">
+          <span class="t-icon">💻</span>
+          <span class="t-name">Computer Science</span>
+          <span class="t-count">5 Questions</span>
+        </div>
+
+      </div>
+      <span class="err" id="err-topic"></span>
+
+      <!-- Start button -->
+      <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       PAGE 2 — QUIZ
+       Shows one question at a time
+       with A B C D answer options
+  ================================================ -->
+  <div id="page-quiz" class="page hidden">
+
+    <!-- Header bar: topic + user info -->
+    <div class="quiz-topbar">
+      <strong id="bar-topic"></strong>
+      <span id="bar-name"></span> · <span id="bar-email"></span>
+    </div>
+
+    <div class="quiz-wrapper">
+
+      <!-- Progress bar (fills as questions are answered) -->
+      <div class="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- "Question X of 5" and countdown timer -->
+      <div class="q-meta">
+        <span id="q-counter">Question 1 of 5</span>
+        <span class="timer" id="timer">30s</span>
+      </div>
+
+      <!-- Question box -->
+      <div class="card">
+        <p class="q-text" id="q-text"></p>
+
+        <!-- Answer option buttons are injected here by JavaScript -->
+        <div id="answers"></div>
+
+        <!-- Navigation: Prev and Next buttons -->
+        <div class="nav">
+          <button class="btn-secondary" id="btn-prev" onclick="goPrev()">← Prev</button>
+          <button class="btn-primary"   id="btn-next" onclick="goNext()">Next →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================
+       PAGE 3 — RESULT
+       Shows score, grade, and user detail summary
+  ================================================ -->
+  <div id="page-result" class="page hidden">
+    <div class="card result-card">
+
+      <!-- Result emoji + heading + message -->
+      <div class="result-icon" id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p  id="result-msg"></p>
+
+      <!-- Score display box -->
+      <div class="score-box">
+        <div class="score-num"   id="score-num"></div>
+        <div class="score-label">
+          out of <span id="score-total"></span>
+          &nbsp;·&nbsp;
+          <span id="score-pct"></span>%
+        </div>
+      </div>
+
+      <!-- Summary table: name, email, phone, topic, grade -->
+      <div class="detail-table">
+        <div class="detail-row"><span class="d-label">Name</span>  <span id="d-name"></span></div>
+        <div class="detail-row"><span class="d-label">Email</span> <span id="d-email"></span></div>
+        <div class="detail-row"><span class="d-label">Phone</span> <span id="d-phone"></span></div>
+        <div class="detail-row"><span class="d-label">Topic</span> <span id="d-topic"></span></div>
+        <div class="detail-row"><span class="d-label">Grade</span> <span id="d-grade"></span></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="changeTopic()">Change Topic</button>
+        <button class="btn-primary"   onclick="retakeQuiz()">Retake Quiz</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Our JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
